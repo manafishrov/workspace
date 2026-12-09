@@ -2,15 +2,18 @@
 
 ## Purpose
 
-This repository pins the Manafish ROV repositories as Git submodules so the
-whole project can be opened, searched, and changed from one checkout. It is not
-a monorepo: each submodule keeps its own history, branches, CI, releases, and
+This repository holds the shared documentation for the Manafish ROV
+repositories. They are cloned into ignored folders inside it, so the whole
+project can be opened, searched, and changed from one folder. It is not a
+monorepo: each repository keeps its own history, branches, CI, releases, and
 pull requests.
 
-If the submodule directories are empty, run:
+If a repository folder is missing, clone it:
 
 ```sh
-git submodule update --init
+for repo in app ui firmware mcu-firmware esc-firmware infra; do
+  [ -d "$repo" ] || git clone "https://github.com/manafishrov/$repo.git"
+done
 ```
 
 ## Repositories
@@ -28,31 +31,23 @@ git submodule update --init
 
 1. Identify every repository affected by the task.
 2. Read that repository's `AGENTS.md` completely before changing it.
-3. Submodules are checked out at a pinned commit with a detached HEAD. Before
-   changing one, start a branch from its latest `main`:
+3. If the repository is not already on a branch for this task, start one from
+   its latest `main` before changing it:
 
    ```sh
    git -C <repository> fetch origin
    git -C <repository> switch -c <branch> origin/main
    ```
 
-4. Commit, push, and open pull requests from inside the submodule. Each
+4. Commit, push, and open pull requests from inside the repository. Each
    repository gets its own commits and pull request against its own `main`.
 5. For a cross-repository task, use the same branch name in every affected
    repository. State the compatibility and merge/release order explicitly.
 
 ## Workspace repository
 
-The workspace repository owns only this documentation, the release test
-checklist in `TESTING.md`, `.gitmodules`, and the pinned submodule commits. Renovate updates the pinned commits, so do not
-commit submodule pointer changes as part of feature work unless asked.
-
-Validate workspace changes with:
-
-```sh
-git diff --check
-git submodule status
-```
+The workspace repository owns only this documentation and the release test
+checklist in `TESTING.md`. Validate workspace changes with `git diff --check`.
 
 Use Conventional Commits.
 
@@ -69,7 +64,7 @@ need someone at the ROV. Add new tests at the end; never renumber.
   authorization.
 - Pushing `ui` may publish a package. Pushing `infra` may deploy. Follow each
   repository's instructions.
-- Never discard, reset, or clean work in a submodule you did not create.
+- Never discard, reset, or clean work in a repository you did not create.
 - `esc-firmware` is an independent Manafish AM32 product fork. Preserve its
   custom safety changes when importing fixes from `am32-firmware/AM32`. Add
   the upstream as a fetch-only remote when needed:

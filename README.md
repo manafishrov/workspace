@@ -1,18 +1,17 @@
 # Manafish ROV workspace
 
-This repository brings the Manafish ROV repositories together as Git
-submodules, so the whole project can be worked on from one checkout.
+This repository brings the Manafish ROV repositories together in one folder,
+so the whole project can be worked on from one place. Each repository is a
+separate clone in an ignored folder inside it.
 
 ## Setup
 
 ```sh
-git clone --recurse-submodules https://github.com/manafishrov/workspace.git manafishrov
-```
-
-For an existing clone, or after a new submodule is added:
-
-```sh
-git submodule update --init
+git clone https://github.com/manafishrov/workspace.git manafishrov
+cd manafishrov
+for repo in app ui firmware mcu-firmware esc-firmware infra; do
+  [ -d "$repo" ] || git clone "https://github.com/manafishrov/$repo.git"
+done
 ```
 
 ## Repositories
@@ -31,23 +30,15 @@ Each repository retains its own history, branches, CI, releases, and
 
 ## Working on a repository
 
-Submodules are checked out at the commit pinned by this repository. To make a
-change, start a branch from the repository's latest `main`:
+To make a change, start a branch from the repository's latest `main`:
 
 ```sh
 git -C app fetch origin
 git -C app switch -c feat/my-change origin/main
 ```
 
-Commit, push, and open the pull request from inside the submodule, against
-that repository. Renovate keeps the pinned commits in this repository up to
-date.
-
-To move every submodule to its latest `main` locally:
-
-```sh
-git submodule update --remote
-```
+Commit, push, and open the pull request from inside the repository, against
+that repository.
 
 ## Testing
 
@@ -56,7 +47,7 @@ release candidates together on a real ROV.
 
 ## Secrets
 
-The private `infra-secrets` repository is not a submodule. Maintainers who
+The private `infra-secrets` repository is not cloned by default. Maintainers who
 need it can clone it into the ignored `infra-secrets/` directory, where
 `infra`'s `../infra-secrets` references resolve:
 

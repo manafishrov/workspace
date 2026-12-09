@@ -1,1 +1,7 @@
+/app/
+/ui/
+/firmware/
+/mcu-firmware/
+/esc-firmware/
+/infra/
 /infra-secrets/
