@@ -86,3 +86,10 @@ renumbering.
     and files save to the chosen directories.
 31. Connect an app and firmware pair that are not marked compatible.
     **Expected:** the app shows the compatibility warning.
+32. With the battery connected, flash the ESCs while one of them reports another
+    board name, for example a different board with the same chip. **Expected:**
+    flashing stops before any ESC is changed, the app says which ESC did not
+    match, and the thrusters still spin afterwards.
+33. Flash the ESCs and disconnect the main battery partway through, then
+    reconnect it and flash again. **Expected:** thrusters stay locked until the
+    second flash succeeds, and it succeeds without another tool.
