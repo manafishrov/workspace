@@ -24,7 +24,7 @@ done
 | `ui/` | Published SolidJS component library | Consumed by `app` |
 | `firmware/` | Raspberry Pi/NixOS ROV service | Communicates with `app` and `mcu-firmware` |
 | `mcu-firmware/` | Raspberry Pi Pico thruster firmware | USB protocol consumed by `firmware` |
-| `esc-firmware/` | Manafish-maintained AM32 ESC firmware | Receives DShot commands from `mcu-firmware` |
+| `esc-firmware/` | ESC firmware for every supported board, built from our AM32 fork and Bluejay | Receives DShot commands from `mcu-firmware` |
 | `infra/` | Kubernetes and OpenTofu infrastructure | Secrets live in the separate private `infra-secrets` repository |
 
 ## Working in a repository
@@ -65,14 +65,9 @@ need someone at the ROV. Add new tests at the end; never renumber.
 - Pushing `ui` may publish a package. Pushing `infra` may deploy. Follow each
   repository's instructions.
 - Never discard, reset, or clean work in a repository you did not create.
-- `esc-firmware` is an independent Manafish AM32 product fork. Preserve its
-  custom safety changes when importing fixes from `am32-firmware/AM32`. Add
-  the upstream as a fetch-only remote when needed:
-
-  ```sh
-  git -C esc-firmware remote add upstream https://github.com/am32-firmware/AM32.git
-  git -C esc-firmware remote set-url --push upstream DISABLED
-  ```
+- `esc-firmware` holds our AM32 fork in `am32/` and Bluejay in `bluejay/`.
+  Preserve the custom safety changes when importing upstream fixes, and follow
+  the upstream update steps in its `AGENTS.md`. Never push to either upstream.
 
 ## Secrets
 
