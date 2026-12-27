@@ -23,7 +23,7 @@ done
 | [`firmware/`](https://github.com/manafishrov/firmware) | Raspberry Pi/NixOS service running on the ROV |
 | [`wifi-bridge/`](https://github.com/manafishrov/wifi-bridge) | Raspberry Pi/NixOS access point for controlling the ROV over Wi-Fi |
 | [`mcu-firmware/`](https://github.com/manafishrov/mcu-firmware) | Raspberry Pi Pico thruster firmware |
-| [`esc-firmware/`](https://github.com/manafishrov/esc-firmware) | Manafish-maintained AM32 firmware running on the thruster ESCs |
+| [`esc-firmware/`](https://github.com/manafishrov/esc-firmware) | Firmware for the thruster ESCs, built from our AM32 fork and Bluejay |
 | [`infra/`](https://github.com/manafishrov/infra) | Kubernetes and OpenTofu infrastructure |
 
 Each repository retains its own history, branches, CI, releases, and

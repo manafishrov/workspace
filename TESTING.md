@@ -92,3 +92,27 @@ renumbering.
     leaves the Wi-Fi network.
 33. Run `ssh pi@10.10.10.10`, then `sudo true`. **Expected:** both succeed
     without asking for a password.
+34. With the battery connected, press **Check ESCs** on the firmware page.
+    **Expected:** ESC 1–4 and ESC 5–8 each get a row with the right board name,
+    the AM60 is marked as tested and selected, and the thrusters work again
+    afterwards.
+35. Flash the ESCs and disconnect the main battery partway through, then
+    reconnect it, check the ESCs and flash again. **Expected:** thrusters stay
+    locked until the second flash succeeds. It succeeds without another tool,
+    and all thrusters then spin with the same direction and settings as before.
+36. Clear the checkbox of one 4-in-1 board and flash the other. Then press
+    **Choose separately** and flash a single ESC. **Expected:** each
+    time, the logs say "Flashing ESC firmware on ESC" only for the selected ESCs,
+    and all of them work afterwards.
+37. Connect a spare ESC that reports no board name, for example one erased with
+    a programmer except for its bootloader. **Expected:** it shows as not
+    detected and is not selected. Choosing its firmware needs an extra
+    confirmation, after which it flashes and the motor spins. The choice can
+    still be changed afterwards.
+38. Repeat tests 34 and 35 with a BLHeli_S or Bluejay 4-in-1 board, first
+    without a propeller. Ignore what they say about the AM60 if none is
+    connected. **Expected:** the board is detected as untested. After
+    flashing, the motor turns both ways, in the same direction as an AM32 ESC
+    for the same input. The app shows no version, voltage or current for it.
+    Cut the power at least ten times at random moments: the ESC must always come
+    back.
