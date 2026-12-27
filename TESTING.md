@@ -90,5 +90,5 @@ renumbering.
     iPhone or iPad, and an Android phone with mobile data on. **Expected:** each
     one connects, streams and controls the ROV, and the thrusters stop when it
     leaves the Wi-Fi network.
-33. Run `ssh pi@10.10.10.10`, then `sudo true`. **Expected:** neither asks for a
-    password.
+33. Run `ssh pi@10.10.10.10`, then `sudo true`. **Expected:** both succeed
+    without asking for a password.
