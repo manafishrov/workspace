@@ -86,11 +86,25 @@ renumbering.
     and files save to the chosen directories.
 31. Connect an app and firmware pair that are not marked compatible.
     **Expected:** the app shows the compatibility warning.
-32. With the battery connected, flash the ESCs while one of them reports another
-    board name, for example a different board with the same chip. **Expected:**
-    flashing stops before any ESC is changed, the app says which ESC did not
-    match, and the other thrusters still spin afterwards. The one that did not
-    match spins again after reconnecting the battery.
+32. With the battery connected, press **Check ESCs** on the firmware page.
+    **Expected:** each 4-in-1 board gets its own row with the right board name
+    and ESC numbers, the AM60 is marked as tested and selected, and the thrusters
+    work again afterwards.
 33. Flash the ESCs and disconnect the main battery partway through, then
-    reconnect it and flash again. **Expected:** thrusters stay locked until the
-    second flash succeeds, and it succeeds without another tool.
+    reconnect it, check the ESCs and flash again. **Expected:** thrusters stay
+    locked until the second flash succeeds. It succeeds without another tool,
+    and all thrusters then spin with the same direction and settings as before.
+34. Give the two 4-in-1 boards different firmware: flash one with its detected
+    firmware and clear the other's checkbox. **Expected:** only the selected
+    board changes, and both work afterwards.
+35. Connect a spare ESC that reports no board name, for example one erased with
+    a programmer except for its bootloader. **Expected:** it shows as not
+    detected and is not selected. Choosing its firmware needs an extra
+    confirmation, after which it flashes and the motor spins. The choice can
+    still be changed afterwards.
+36. Repeat tests 32 and 33 with a BLHeli_S or Bluejay 4-in-1 board, first
+    without a propeller. **Expected:** it is detected as untested. After
+    flashing, the motor turns both ways, in the same direction as an AM32 ESC
+    for the same input. The app shows no version, voltage or current for it.
+    Cut the power at least ten times at random moments: the ESC must always come
+    back.
