@@ -1,6 +1,7 @@
 /app/
 /ui/
 /firmware/
+/wifi-bridge/
 /mcu-firmware/
 /esc-firmware/
 /infra/

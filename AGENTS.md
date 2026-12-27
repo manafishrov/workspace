@@ -11,7 +11,7 @@ pull requests.
 If a repository folder is missing, clone it:
 
 ```sh
-for repo in app ui firmware mcu-firmware esc-firmware infra; do
+for repo in app ui firmware wifi-bridge mcu-firmware esc-firmware infra; do
   [ -d "$repo" ] || git clone "https://github.com/manafishrov/$repo.git"
 done
 ```
@@ -23,6 +23,7 @@ done
 | `app/` | Tauri desktop control application | Consumes `@manafishrov/ui`; communicates with `firmware` |
 | `ui/` | Published SolidJS component library | Consumed by `app` |
 | `firmware/` | Raspberry Pi/NixOS ROV service | Communicates with `app` and `mcu-firmware` |
+| `wifi-bridge/` | Raspberry Pi/NixOS access point for controlling the ROV over Wi-Fi | Bridges `app` to `firmware`, which hands out the addresses |
 | `mcu-firmware/` | Raspberry Pi Pico thruster firmware | USB protocol consumed by `firmware` |
 | `esc-firmware/` | ESC firmware for every supported board, built from our AM32 fork and Bluejay | Receives DShot commands from `mcu-firmware` |
 | `infra/` | Kubernetes and OpenTofu infrastructure | Secrets live in the separate private `infra-secrets` repository |
