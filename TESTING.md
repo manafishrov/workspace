@@ -86,3 +86,9 @@ renumbering.
     and files save to the chosen directories.
 31. Connect an app and firmware pair that are not marked compatible.
     **Expected:** the app shows the compatibility warning.
+32. Plug the tether into the Wi-Fi bridge and connect from a computer, an
+    iPhone or iPad, and an Android phone with mobile data on. **Expected:** each
+    one connects, streams and controls the ROV, and the thrusters stop when it
+    leaves the Wi-Fi network.
+33. Run `ssh pi@10.10.10.10`, then `sudo true`. **Expected:** both succeed
+    without asking for a password.

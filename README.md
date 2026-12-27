@@ -9,7 +9,7 @@ separate clone in an ignored folder inside it.
 ```sh
 git clone https://github.com/manafishrov/workspace.git manafishrov
 cd manafishrov
-for repo in app ui firmware mcu-firmware esc-firmware infra; do
+for repo in app ui firmware wifi-bridge mcu-firmware esc-firmware infra; do
   [ -d "$repo" ] || git clone "https://github.com/manafishrov/$repo.git"
 done
 ```
@@ -21,6 +21,7 @@ done
 | [`app/`](https://github.com/manafishrov/app) | Tauri desktop application for controlling the ROV |
 | [`ui/`](https://github.com/manafishrov/ui) | Published SolidJS component library used by the app |
 | [`firmware/`](https://github.com/manafishrov/firmware) | Raspberry Pi/NixOS service running on the ROV |
+| [`wifi-bridge/`](https://github.com/manafishrov/wifi-bridge) | Raspberry Pi/NixOS access point for controlling the ROV over Wi-Fi |
 | [`mcu-firmware/`](https://github.com/manafishrov/mcu-firmware) | Raspberry Pi Pico thruster firmware |
 | [`esc-firmware/`](https://github.com/manafishrov/esc-firmware) | Manafish-maintained AM32 firmware running on the thruster ESCs |
 | [`infra/`](https://github.com/manafishrov/infra) | Kubernetes and OpenTofu infrastructure |
