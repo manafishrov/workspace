@@ -47,8 +47,9 @@ done
 
 ## Workspace repository
 
-The workspace repository owns only this documentation and the release test
-checklist in `TESTING.md`. Validate workspace changes with `git diff --check`.
+The workspace repository owns only this documentation, the release test
+checklist in `TESTING.md`, and the Leafen connection for agents in `.mcp.json`
+and `.codex/config.toml`. Validate workspace changes with `git diff --check`.
 
 Use Conventional Commits.
 

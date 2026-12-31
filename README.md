@@ -41,6 +41,17 @@ git -C app switch -c feat/my-change origin/main
 Commit, push, and open the pull request from inside the repository, against
 that repository.
 
+## Leafen for agents
+
+Claude Code and Codex find Manafish's Leafen through `.mcp.json` and
+`.codex/config.toml`. Sign in once with your own Leafen account:
+
+- Claude Code: run `/mcp`, choose `leafen`, and authenticate.
+- Codex: trust this folder, then run `codex mcp login leafen` in it.
+
+The agent then works as you, with everything you can do in Leafen. Never put a
+key in either file: this repository is public.
+
 ## Testing
 
 [TESTING.md](TESTING.md) is the checklist for testing app and firmware

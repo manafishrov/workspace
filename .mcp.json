@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "leafen": {
+      "type": "http",
+      "url": "https://hub.manafishrov.com/api/leafen/mcp"
+    }
+  }
+}
