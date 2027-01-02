@@ -11,7 +11,7 @@ pull requests.
 If a repository folder is missing, clone it:
 
 ```sh
-for repo in app ui firmware wifi-bridge mcu-firmware esc-firmware infra; do
+for repo in app ui firmware wifi-bridge mcu-firmware esc-firmware drive-sync footage infra; do
   [ -d "$repo" ] || git clone "https://github.com/manafishrov/$repo.git"
 done
 ```
@@ -26,6 +26,8 @@ done
 | `wifi-bridge/` | Raspberry Pi/NixOS access point for controlling the ROV over Wi-Fi | Bridges `app` to `firmware`, which hands out the addresses |
 | `mcu-firmware/` | Raspberry Pi Pico thruster firmware | USB protocol consumed by `firmware` |
 | `esc-firmware/` | ESC firmware for every supported board, built from our AM32 fork and Bluejay | Receives DShot commands from `mcu-firmware` |
+| `drive-sync/` | Desktop app that shows Leafen Drive as a folder on Windows and Linux | Talks to the Leafen that `infra` runs |
+| `footage/` | Searchable video library: a Leafen app and the service that indexes the videos | Runs beside Leafen, deployed by `infra` |
 | `infra/` | Kubernetes and OpenTofu infrastructure | Secrets live in the separate private `infra-secrets` repository |
 
 ## Working in a repository

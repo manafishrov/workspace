@@ -4,5 +4,7 @@
 /wifi-bridge/
 /mcu-firmware/
 /esc-firmware/
+/drive-sync/
+/footage/
 /infra/
 /infra-secrets/
