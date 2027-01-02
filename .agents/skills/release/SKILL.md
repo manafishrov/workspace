@@ -8,8 +8,14 @@ description: Release the Manafish app, ROV firmware, MCU firmware, ESC firmware 
 Pushing a `vX.Y.Z` or `vX.Y.Z-rc.N` tag makes a repository's CI build a draft
 GitHub release. Publishing the draft ships it.
 
-Stop for the user's approval twice: before pushing anything, and before
-publishing. Approval for one release or step does not cover the next.
+Stop for the user's approval at most three times:
+
+1. The whole plan, which covers every commit and tag in it.
+2. Publishing `mcu-firmware` and `esc-firmware`.
+3. Publishing `firmware` and `app`.
+
+Skip a stop that has nothing to publish. `wifi-bridge` joins the first publishing
+stop, or gets its own if released alone. If the plan changes, ask again.
 
 ## Order
 
@@ -38,8 +44,8 @@ for them, which versions to use together, what the firmware bundles, and
 anything not tested on hardware. Match the repository's recent releases. Google
 Play cuts the app's notes at 500 characters.
 
-Show the user the versions, the changes and the notes, and **wait for
-approval**.
+Show the user the versions, the changes and the notes for every repository in
+one plan, and **wait for approval**.
 
 ## 2. Tag
 
@@ -92,17 +98,17 @@ app about 25 minutes. Then put the approved notes in the draft:
 - `wifi-bridge`: keep the README link, below the notes.
 - Others: replace the generated notes.
 
-Check that the draft has its files and the right prerelease flag, give the user
-the link, and **wait for approval**. For a stable app, say that publishing also
+Check that each draft has its files and the right prerelease flag. When all the
+drafts for this stop are ready, give the user the links and **wait for
+approval** to publish them together. For a stable app, say that publishing also
 sends it to Google Play production and App Review.
 
 ```sh
 gh release edit vX.Y.Z -R manafishrov/<repository> --draft=false
 ```
 
-When `firmware` and `app` go out together, get both drafts ready and publish
-`firmware` first. After publishing the app, check that Release Distribution
-passes.
+Publish `firmware` before `app`. After publishing the app, check that Release
+Distribution passes.
 
 Finish with a link to each release and anything left to do. For an RC, that is
 running `TESTING.md`.
