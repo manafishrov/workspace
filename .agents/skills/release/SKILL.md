@@ -50,7 +50,7 @@ Start a branch from the latest `origin/main` and set the version:
 | `mcu-firmware` | `src/version.h`: the three numbers, and the fallback string with any `-rc.N` |
 | `esc-firmware` | `VERSION`: `X.Y.Z`, never with `-rc.N` |
 | `firmware` | `pyproject.toml`, then `nix shell nixpkgs#uv -c uv lock`. For new MCU or ESC firmware, update the URLs in `flake.nix`, then run `nix flake lock` |
-| `app` | `src-tauri/tauri.conf.json`, `Cargo.toml`, the `manafish` package in `Cargo.lock`, and a new first `<release>` in the metainfo XML (RCs have `type="development"`). Stable also needs its firmware versions in `src/compatibility.json` |
+| `app` | `src-tauri/tauri.conf.json`, `Cargo.toml`, the `manafish` package in `Cargo.lock`, and a new first `<release>` in the metainfo XML (RCs have `type="development"`). Stable also needs an entry in `src/compatibility.json`, see below |
 | `wifi-bridge` | None |
 
 For the app, run `python3 scripts/validate-release-version.py vX.Y.Z`. Run the
@@ -65,6 +65,22 @@ git push --atomic origin HEAD:main vX.Y.Z
 
 If `main` moved and the push is rejected, go back to the plan. Never force-push,
 and never move or reuse a pushed tag. Fix a bad release with a new version.
+
+### App and firmware compatibility
+
+`src/compatibility.json` in `app` maps each stable app version to the stable
+firmware versions it was tested with, such as `"1.2.1": ["1.3.1"]`. The app warns
+about pairs that are not listed. Never add RCs, and only add pairs the user
+confirms were tested together.
+
+- **Stable app:** add the new version with its firmware versions in the release
+  commit.
+- **Stable firmware without a new app:** add the firmware version to each app
+  version that works with it, and push that to `app`'s `main` as
+  `feat: mark app X.Y.Z compatible with firmware X.Y.Z`. Installed apps read the
+  file from `main`, so this needs no app release.
+
+Include the new pairs in the plan the user approves.
 
 ## 3. Publish
 
