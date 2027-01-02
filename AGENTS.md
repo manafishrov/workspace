@@ -48,8 +48,10 @@ done
 ## Workspace repository
 
 The workspace repository owns only this documentation, the release test
-checklist in `TESTING.md`, and the Leafen connection for agents in `.mcp.json`
-and `.codex/config.toml`. Validate workspace changes with `git diff --check`.
+checklist in `TESTING.md`, the release skill in `.agents/skills/release/`
+(`.claude/skills` links to `.agents/skills`), and the Leafen connection for
+agents in `.mcp.json` and `.codex/config.toml`. Validate workspace changes with
+`git diff --check`.
 
 Use Conventional Commits.
 
